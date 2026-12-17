@@ -716,7 +716,7 @@ function renderQuantum(d){
   // table
   const tb=document.querySelector('#q-table tbody'),yn=(v,yes='yes',no='no')=>el('span',{class:v?'q-yes':'q-no',text:v?yes:no});
   let rows=d.issuers.slice(),key='score',dir=-1;
-  const tlsTxt={hybrid:['yes',true],partial:['some hosts',true],classical:['no',false],tls12:['TLS 1.2 only',false]};
+  const tlsTxt={hybrid:['yes',true],partial:['some hosts',true],classical:['no',false],tls12:['TLS 1.2 only',false],alert:['probe refused',false],unexpected:['no clear answer',false]};
   function draw(){
     const q=document.getElementById('q-filter').value.trim().toLowerCase();
     const list=rows.filter(r=>!q||r.name.includes(q)||(r.issuer||'').toLowerCase().includes(q)).sort((a,b)=>{const va=a[key]??'',vb=b[key]??'';return(va>vb?1:va<vb?-1:0)*dir||a.name.localeCompare(b.name)});
