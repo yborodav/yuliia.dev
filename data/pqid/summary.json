@@ -1,0 +1,857 @@
+{
+ "generated_at": "2026-12-17T05:26:55+00:00",
+ "scan_date": "2026-12-17",
+ "note": "Public metadata only. Issuers with findings that need private disclosure are left out until fixed.",
+ "totals": {
+  "published": 28,
+  "pq_keys": 0,
+  "pq_advertised": 0,
+  "tls_probed": 0,
+  "hybrid_tls": 0,
+  "median_score": 46.0
+ },
+ "history": [
+  {
+   "date": "2026-12-17",
+   "published": 28,
+   "pq_keys": 0,
+   "pq_advertised": 0,
+   "tls_probed": 0,
+   "hybrid_tls": 0,
+   "median_score": 46.0
+  }
+ ],
+ "issuers": [
+  {
+   "name": "adobe",
+   "issuer": "https://ims-na1.adobelogin.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "apple",
+   "issuer": "https://appleid.apple.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "atlassian",
+   "issuer": "https://auth.atlassian.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "HS256",
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "clerk",
+   "issuer": "https://clerk.clerk.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048",
+    "RSA-3072"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "dropbox",
+   "issuer": "https://www.dropbox.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "facebook",
+   "issuer": "https://www.facebook.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "franceconnect",
+   "issuer": "https://oidc.franceconnect.gouv.fr/api/v2",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "EC-256",
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "HS256",
+    "ES256",
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "github-actions",
+   "issuer": "https://token.actions.githubusercontent.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "gitlab",
+   "issuer": "https://gitlab.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048",
+    "RSA-4096"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "google",
+   "issuer": "https://accounts.google.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "gov-uk-one-login",
+   "issuer": "https://oidc.account.gov.uk",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "EC-256",
+    "RSA-4096"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "ES256",
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "huawei",
+   "issuer": "https://oauth-login.cloud.huawei.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256",
+    "PS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "kakao",
+   "issuer": "https://kauth.kakao.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "line",
+   "issuer": "https://access.line.me",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "EC-256"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "ES256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "okta",
+   "issuer": "https://okta.okta.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "salesforce",
+   "issuer": "https://login.salesforce.com",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-4096"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "tesla",
+   "issuer": "https://auth.tesla.com/oauth2/v3",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048",
+    "RSA-4096"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "yahoo-japan",
+   "issuer": "https://auth.login.yahoo.co.jp/yconnect/v2",
+   "score": 46,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "duende-demo",
+   "issuer": "https://demo.duendesoftware.com",
+   "score": 38,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "login-gov",
+   "issuer": "https://secure.login.gov",
+   "score": 38,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "microsoft-consumer",
+   "issuer": "https://login.live.com",
+   "score": 38,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "microsoft-entra",
+   "issuer": "https://login.microsoftonline.com/common/v2.0",
+   "score": 38,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "mozilla",
+   "issuer": "https://accounts.firefox.com",
+   "score": 38,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "twitch",
+   "issuer": "https://id.twitch.tv/oauth2",
+   "score": 38,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "zoho",
+   "issuer": "https://accounts.zoho.com",
+   "score": 38,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256",
+    "RS384"
+   ],
+   "tls": null
+  },
+  {
+   "name": "nhs-login",
+   "issuer": "https://auth.login.nhs.uk",
+   "score": 31,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS512"
+   ],
+   "tls": null
+  },
+  {
+   "name": "slack",
+   "issuer": "https://slack.com",
+   "score": 31,
+   "grade": "D",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  },
+  {
+   "name": "linkedin",
+   "issuer": "https://www.linkedin.com/oauth",
+   "score": 23,
+   "grade": "F",
+   "key_types": [
+    "RSA-4096"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": null
+  }
+ ],
+ "token_sizes": [
+  {
+   "alg": "RS256",
+   "total": 921,
+   "cookie_headroom": 3167,
+   "fits_cookie_4k": true
+  },
+  {
+   "alg": "ML-DSA-44",
+   "total": 3811,
+   "cookie_headroom": 277,
+   "fits_cookie_4k": true
+  },
+  {
+   "alg": "ML-DSA-65",
+   "total": 4996,
+   "cookie_headroom": -908,
+   "fits_cookie_4k": false
+  },
+  {
+   "alg": "ML-DSA-87",
+   "total": 6754,
+   "cookie_headroom": -2666,
+   "fits_cookie_4k": false
+  },
+  {
+   "alg": "ML-DSA-44-ES256",
+   "total": 3904,
+   "cookie_headroom": 184,
+   "fits_cookie_4k": true
+  },
+  {
+   "alg": "ML-DSA-65-ES256",
+   "total": 5090,
+   "cookie_headroom": -1002,
+   "fits_cookie_4k": false
+  }
+ ],
+ "lab": [
+  {
+   "runtime": "Python 3.15.2",
+   "lib": "PyJWT",
+   "version": "2.15.1",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Python 3.15.2",
+   "lib": "jwcrypto",
+   "version": "1.6.4",
+   "breaks": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "verifies_pq": true
+  },
+  {
+   "runtime": "Python 3.15.2",
+   "lib": "Authlib",
+   "version": "1.9.12",
+   "breaks": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Python 3.15.2",
+   "lib": "python-jose",
+   "version": "3.5.0",
+   "breaks": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Python 3.15.2",
+   "lib": "joserfc",
+   "version": "1.8.0",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Node 22.24.0",
+   "lib": "jose (createLocalJWKSet)",
+   "version": "6.3.1",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Node 22.24.0",
+   "lib": "jose (createRemoteJWKSet)",
+   "version": "6.3.1",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Node 22.24.0",
+   "lib": "jsonwebtoken + jwks-rsa",
+   "version": "4.1.0",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Node 22.24.0",
+   "lib": "fast-jwt + get-jwks",
+   "version": "6.3.8",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Node 22.24.0",
+   "lib": "node-jose (asKeyStore)",
+   "version": "2.2.0",
+   "breaks": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Node 22.24.0",
+   "lib": "jwk-to-pem, convert every key at startup (common tutorial pattern)",
+   "version": "3.0.0",
+   "breaks": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Node 26.15.0",
+   "lib": "jose (createLocalJWKSet)",
+   "version": "6.3.1",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": true
+  },
+  {
+   "runtime": "Node 26.15.0",
+   "lib": "jose (createRemoteJWKSet)",
+   "version": "6.3.1",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": true
+  },
+  {
+   "runtime": "Node 26.15.0",
+   "lib": "jsonwebtoken + jwks-rsa",
+   "version": "4.1.0",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Node 26.15.0",
+   "lib": "fast-jwt + get-jwks",
+   "version": "6.3.8",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Node 26.15.0",
+   "lib": "node-jose (asKeyStore)",
+   "version": "2.2.0",
+   "breaks": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Node 26.15.0",
+   "lib": "jwk-to-pem, convert every key at startup (common tutorial pattern)",
+   "version": "3.0.0",
+   "breaks": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Go 1.27.5",
+   "lib": "go-jose v4 (unmarshal JSONWebKeySet)",
+   "version": "v4.1.9",
+   "breaks": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "verifies_pq": true
+  },
+  {
+   "runtime": "Go 1.27.5",
+   "lib": "go-jose v4 (per-key, skip unknown)",
+   "version": "v4.1.9",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": true
+  },
+  {
+   "runtime": "Go 1.26.12",
+   "lib": "go-jose v4 (unmarshal JSONWebKeySet)",
+   "version": "v4.1.9",
+   "breaks": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Go 1.26.12",
+   "lib": "go-jose v4 (per-key, skip unknown)",
+   "version": "v4.1.9",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Go 1.27.5",
+   "lib": "coreos/go-oidc RemoteKeySet",
+   "version": "v3.19.0 (go-jose v4.1.4)",
+   "breaks": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Go 1.27.5",
+   "lib": "coreos/go-oidc RemoteKeySet",
+   "version": "v3.22.0 (go-jose v4.1.8)",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": true
+  },
+  {
+   "runtime": "Go 1.26.12",
+   "lib": "coreos/go-oidc RemoteKeySet",
+   "version": "v3.19.0 (go-jose v4.1.4)",
+   "breaks": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Go 1.26.12",
+   "lib": "coreos/go-oidc RemoteKeySet",
+   "version": "v3.22.0 (go-jose v4.1.8)",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Rust 1.100.1",
+   "lib": "jsonwebtoken (crate)",
+   "version": "12.0.0",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Java 17.0.21.0.3",
+   "lib": "Nimbus JOSE+JWT (JWKSet.parse + ImmutableJWKSet)",
+   "version": "10.11.1",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Java 17.0.21.0.3",
+   "lib": "Nimbus JOSE+JWT (JWKSourceBuilder remote)",
+   "version": "10.11.1",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Java 17.0.21.0.3",
+   "lib": "jose4j (JsonWebKeySet + JwksVerificationKeyResolver)",
+   "version": "0.9.7",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  },
+  {
+   "runtime": "Java 17.0.21.0.3",
+   "lib": "jose4j (HttpsJwks remote)",
+   "version": "0.9.7",
+   "breaks": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verifies_pq": false
+  }
+ ]
+}
