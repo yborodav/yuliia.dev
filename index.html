@@ -159,6 +159,10 @@ nav ul a[aria-current="page"]{color:var(--acc);border-bottom:1.5px solid var(--s
 .tag.live:hover{color:var(--bg);filter:brightness(1.08)}
 .tag{font-size:12.5px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
 @media (max-width:520px){.soon-row{grid-template-columns:40px minmax(0,1fr)}.soon-row .tag{grid-column:2;justify-self:start}}
+.lately{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.lately .k{color:var(--acc)}
+.vid{position:relative;aspect-ratio:16/9;width:100%;max-width:100%;border-radius:14px;overflow:hidden;background:var(--bg2);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 @media (max-width:760px){
@@ -183,6 +187,7 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <li><a href="#home" data-view="home">Home</a></li>
       <li><a href="#projects" data-view="projects">Personal projects</a></li>
       <li><a href="#photography" data-view="photography">Photos</a></li>
+      <li><a href="#lately" data-view="lately">Lately</a></li>
       <li><a href="#contact" data-view="contact">Contact</a></li>
     </ul>
   </nav>
@@ -292,6 +297,20 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <div><b>DiveLog</b><span>Logbook for scuba divers: licenses, dive sites and creatures seen.</span></div>
         <a class="tag live" href="#contact" data-view="contact" data-beta="DiveLog">Request beta access</a>
       </div>
+    </section>
+  </main>
+
+  <!-- LATELY -->
+  <main id="view-lately" class="view" hidden style="flex-direction:column;gap:32px">
+    <div class="ph-head">
+      <h2>Lately</h2>
+      <a class="mono" href="#home" data-view="home">← Back</a>
+    </div>
+    <p class="soft" style="max-width:46ch">What I'm watching and reading right now.</p>
+    <section class="lately">
+      <span class="k mono">Watching</span>
+      <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/9oNvKMd7xJo" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <a class="cta" href="https://www.youtube.com/watch?v=9oNvKMd7xJo" target="_blank" rel="noopener">Watch on YouTube ↗</a>
     </section>
   </main>
 
@@ -418,14 +437,14 @@ tickTime();setInterval(tickTime,20000);
 
 
 
-const views={home:document.getElementById('view-home'),photography:document.getElementById('view-photography'),contact:document.getElementById('view-contact'),projects:document.getElementById('view-projects')};
+const views={home:document.getElementById('view-home'),photography:document.getElementById('view-photography'),contact:document.getElementById('view-contact'),projects:document.getElementById('view-projects'),lately:document.getElementById('view-lately')};
 const navLinks=document.querySelectorAll('nav ul a[data-view]');
 function show(){
-  const v={'#photography':'photography','#contact':'contact','#projects':'projects'}[location.hash]||'home';
+  const v={'#photography':'photography','#contact':'contact','#projects':'projects','#lately':'lately'}[location.hash]||'home';
   for(const k in views){views[k].hidden=k!==v;views[k].style.display=k===v?'flex':'none';}
   navLinks.forEach(a=>{if(a.dataset.view===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
-window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0);if(!['#photography','#contact','#projects'].includes(location.hash))drawMap()});
+window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0);if(!['#photography','#contact','#projects','#lately'].includes(location.hash))drawMap()});
 show();drawMap();
 // Contact form: sends through Web3Forms to the email tied to this key
 const W3F_KEY='13aeec21-9b7e-4d65-a796-48d6f2b5e2a4';
