@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Yuliia, full stack engineer in Vancouver: AI agents and LLM features, scalable backends, APIs and secure authentication.">
-<meta property="og:title" content="Yuliia, full stack engineer">
-<meta property="og:description" content="AI agents and LLM features, scalable backends, APIs and secure authentication.">
+<meta name="description" content="Yuliia, engineer in Vancouver focused on AI agent security: identity, authentication and permissions for AI agents, and the backends behind them.">
+<meta property="og:title" content="Yuliia, AI agent security engineer">
+<meta property="og:description" content="Identity, authentication and permissions for AI agents, and the backends behind them.">
 <meta property="og:image" content="https://yuliia.dev/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -14,18 +14,19 @@
 <meta name="twitter:image" content="https://yuliia.dev/img/og.png">
 <meta property="og:url" content="https://yuliia.dev/">
 <link rel="canonical" href="https://yuliia.dev/">
-<title>Yuliia</title>
+<title>Yuliia — Dark Draft</title>
+<meta name="claude:search" content="A dark draft of a personal portfolio site for an engineer focused on AI agent security. A slowly turning point lattice fills the background and lights up near the cursor; headings decode from scrambled hex. Sections cover work, skills, personal projects, photos, reading and contact.">
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=DM+Mono:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;700;800&family=Space+Mono:wght@400;700&display=swap">
 <style>
 /* Gallery look: lots of white space, light display type, a soft paint wash behind the portrait. One 12-column grid shared by every section, so text edges line up top to bottom.
    Misty fjord morning: pale lichen-grey ground, deep spruce text, fjord-teal accent. Dusky forest: moss-green ground, lichen-gold accent. Single dark theme by design. */
 :root{
-  --bg:#3a5143; --bg2:#44604f; --fg:#f1f3ec; --soft:#d0d9cb; --mute:#a9baa9; --line:#4d6757; --acc:#e2c47e; --sun:#e8a86a; --head:#f4f2e9; --wash1:#6f9a74; --wash2:#c98a5c; --land:#4e6a5a; --been:#e2c47e;
-  --disp:"Bricolage Grotesque",Helvetica,Arial,sans-serif; --mono:"Bricolage Grotesque",Helvetica,Arial,sans-serif;
+  --bg:#0e0e0e; --bg2:#171717; --fg:#ececec; --soft:#b4b4b4; --mute:#767676; --line:#2a2a2a; --acc:#e4ec3f; --sun:#e4ec3f; --head:#f2f2f2; --wash1:#2a2a2a; --wash2:#1e1e1e; --land:#232323; --been:#e4ec3f; --cipher:#e4ec3f; --grid:rgba(255,255,255,.055); --cond:"Archivo",Helvetica,Arial,sans-serif;
+  --disp:"Archivo",Helvetica,Arial,sans-serif; --mono:"Space Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
 html,body{background:var(--bg);overflow-x:clip}
@@ -38,7 +39,14 @@ a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transit
 a:hover{color:var(--acc);border-color:var(--acc)}
 a:focus-visible,button:focus-visible{outline:1.5px solid var(--acc);outline-offset:3px}
 [hidden]{display:none!important}
-.mono{font-family:var(--mono);font-size:14px;letter-spacing:0;color:var(--mute)}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--mute)}
+.k.mono{text-transform:uppercase;letter-spacing:.14em}
+.k.mono::before{content:"// ";color:var(--cipher)}
+.fp{font-size:12px;letter-spacing:.04em;color:var(--mute);word-break:break-all}
+.fp b{font-weight:400;color:var(--cipher)}
+.band-in{font-family:var(--mono)!important;text-transform:uppercase;letter-spacing:.14em!important;font-size:13px!important}
+.band i{color:var(--cipher)!important}
+[data-scr]{font-variant-ligatures:none}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 
 nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
@@ -61,6 +69,18 @@ nav ul a[aria-current="page"]{color:var(--acc);border-bottom:1.5px solid var(--s
 .portrait::before{content:"";position:absolute;inset:-28px -32px -24px -26px;z-index:0;border-radius:46% 54% 42% 58%/55% 45% 55% 45%;
   background:radial-gradient(circle at var(--g1x,30%) var(--g1y,30%),var(--wash1),transparent 65%),radial-gradient(circle at var(--g2x,75%) var(--g2y,75%),var(--wash2),transparent 60%);
   filter:blur(22px);opacity:.8}
+.hud{position:fixed;inset:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));pointer-events:none;z-index:2}
+.hud i{position:absolute;width:14px;height:14px;border-color:color-mix(in srgb,var(--cipher) 55%,transparent);border-style:solid;border-width:0}
+.hud i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}
+.hud i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
+.hud i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
+.hud i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.geo{color:var(--mute)}.geo::before{content:"·";margin:0 8px}
+.pframe::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--cipher) 40%,transparent);pointer-events:none}
+@keyframes ring{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pframe::after{animation:none}}
 .pframe{position:relative;z-index:1;width:min(100%,400px);margin-inline:auto;aspect-ratio:1;border-radius:50%;padding:10px;
   border:2px solid var(--acc);transform:translate(var(--tx,0px),var(--ty,0px));transition:transform .4s ease-out}
 .pphoto{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
@@ -87,7 +107,7 @@ nav ul a[aria-current="page"]{color:var(--acc);border-bottom:1.5px solid var(--s
 .skills dt{color:var(--mute);font-size:14px}
 .skills dd{margin:0;color:var(--soft);font-size:15px;min-width:0}
 
-.hob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.hob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .hob > div{display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--bg2);border-radius:6px;padding:18px 20px}
 .cta{align-self:flex-start;display:inline-flex;gap:8px;font-size:17px;font-weight:400;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
 
@@ -104,10 +124,6 @@ nav ul a[aria-current="page"]{color:var(--acc);border-bottom:1.5px solid var(--s
 .jrow{display:flex;gap:12px}
 .jrow figure{margin:0;flex:var(--ar) 1 0%;min-width:0}
 .jrow img{display:block;width:100%;height:auto;aspect-ratio:var(--ar);border-radius:4px}
-@media (hover:hover){
-  .jrow img{transition:opacity .35s ease,filter .35s ease}
-  .gal:has(figure:hover) figure:not(:hover) img{opacity:.4;filter:saturate(.6)}
-}
 @media (prefers-reduced-motion:reduce){.jrow img{transition:none}}
 @media (max-width:600px){.jrow{flex-direction:column}.jrow figure{flex:none}}
 .gallery figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:10px}
@@ -185,14 +201,18 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 
 <canvas class="bgdots" id="bgdots" aria-hidden="true"></canvas>
+<div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="side side-l" aria-hidden="true">YULIIA.DEV &gt;&gt; AI AGENT SECURITY &gt;&gt; IDENTITY / AUTH / PERMISSIONS</div>
+<div class="side side-r" aria-hidden="true"><span class="bars"></span><span>49.2827N 123.1207W</span></div>
+<div class="xh" aria-hidden="true"><b style="left:8%;top:22%"></b><b style="left:62%;top:14%"></b><b style="left:88%;top:58%"></b><b style="left:30%;top:78%"></b></div>
 <div class="wrap">
   <nav>
     <a class="me" href="#home"><img src="img/logo.svg" alt="" width="30" height="30">Yuliia</a>
     <ul>
       <li><a href="#home" data-view="home">Home</a></li>
-      <li><a href="#projects" data-view="projects">Personal projects</a></li>
-      <li><a href="#photography" data-view="photography">Photos</a></li>
       <li><a href="#lately" data-view="lately">Lately</a></li>
+      <li><a href="#projects" data-view="projects">Side projects</a></li>
+      <li><a href="#photography" data-view="photography">Photos</a></li>
       <li><a href="#contact" data-view="contact">Contact</a></li>
     </ul>
   </nav>
@@ -201,45 +221,39 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <main id="view-home" class="view" style="display:flex;flex-direction:column;gap:64px">
     <section class="intro grid">
       <div>
-        <h1>Yuliia</h1>
-        <p class="roles">Full stack engineer at Amazon, with a backend focus. I build scalable backends, APIs and secure authentication, and help teams add AI agents and LLM features safely.</p>
-        <p class="route mono">Vancouver, BC<span id="vtime" class="vtime"></span></p>
+        <h1 data-scr>Yuliia</h1>
+        <p class="roles">Engineer at Amazon, focused on AI agents and security. I help teams ship agents that are safe to give real access: identity, authentication, scoped permissions, and the backends behind them.</p>
+        <p class="route mono">Vancouver, BC<span id="vtime" class="vtime"></span><span class="geo">49.28°N 123.12°W</span></p>
+        <p class="fp mono">sha-256(hi@yuliia.dev) <b id="fp">computing…</b></p>
       </div>
-      <figure class="portrait"><div class="pframe"><div class="pphoto"><img src="img/kayak.jpg" alt="Yuliia in a kayak below a waterfall in a fjord"></div><span class="peace" aria-hidden="true">✌️</span></div></figure>
+      
     </section>
 
-    <div class="band" aria-hidden="true"><div class="band-in"><span>AI agents <i>·</i> Backends <i>·</i> APIs <i>·</i> Secure auth <i>·</i> LLM features <i>·</i> MCP servers <i>·</i> AWS <i>·</i> iOS apps <i>·</i></span><span>AI agents <i>·</i> Backends <i>·</i> APIs <i>·</i> Secure auth <i>·</i> LLM features <i>·</i> MCP servers <i>·</i> AWS <i>·</i> iOS apps <i>·</i></span></div></div>
+    <div class="band" aria-hidden="true"><div class="band-in"><span>AI agents <i>/</i> Agent security <i>/</i> MCP servers <i>/</i> Identity &amp; auth <i>/</i> Scoped permissions <i>/</i> LLM features <i>/</i> Secure APIs <i>/</i> AWS <i>/</i></span><span>AI agents <i>/</i> Agent security <i>/</i> MCP servers <i>/</i> Identity &amp; auth <i>/</i> Scoped permissions <i>/</i> LLM features <i>/</i> Secure APIs <i>/</i> AWS <i>/</i></span></div></div>
 
     <div class="rows">
       <section class="row grid">
-        <span class="k mono">Work</span>
+        <span class="k mono" data-scr>Work</span>
         <div>
-          <p class="lead">Four years building production systems that need to stay up and stay secure. Right now I'm also building my own iOS apps for fun.</p>
-          <p class="soft">I can help with AI agents and LLM features, backend systems and APIs, cloud infrastructure on AWS, authentication and access control, and web and mobile apps.</p>
+          <p class="lead">Four years building production systems that need to stay up and stay secure, most recently authentication for AI agents, so they can call protected APIs without stored secrets.</p>
+          <p class="soft">I can help with securing AI agents (identity, auth and least-privilege access), building MCP servers and agent integrations, adding LLM features, and the secure backends and APIs on AWS that support them.</p>
           <a class="cta" href="resume.pdf" target="_blank" rel="noopener">View my resume ↗</a>
           <dl class="skills">
+            <dt>AI</dt><dd>AI agents · MCP servers · agent security · LLM integrations (Amazon Bedrock, Claude) · AI coding tools</dd>
+            <dt>Security</dt><dd>OAuth 2.0 · OIDC · token exchange · agent identity and permissions</dd>
             <dt>Languages</dt><dd>TypeScript · JavaScript · Python · Java · Kotlin</dd>
-            <dt>Apps</dt><dd>React Native · Expo · iOS</dd>
             <dt>Cloud</dt><dd>AWS · AWS CDK · Terraform · Docker · distributed systems</dd>
-            <dt>AI</dt><dd>AI agents · MCP servers · LLM integrations (Amazon Bedrock, Claude) · AI coding tools</dd>
-            <dt>Security</dt><dd>OAuth 2.0 · OIDC · auth and permissions for AI agents</dd>
             <dt>Tools</dt><dd>Git · CI/CD · observability</dd>
+            <dt>Apps</dt><dd>React Native · Expo · iOS</dd>
           </dl>
         </div>
       </section>
 
       <section class="row grid">
-        <span class="k mono">Personal projects</span>
-        <div>
-          <p class="soft"><img class="plogo-sm" src="img/retreatdesk.svg" alt="" width="22" height="22"><b class="pname">RetreatDesk</b> lets retreat venues take bookings directly, without paying commission.</p>
-          <a class="cta" href="#projects" data-view="projects">See personal projects →</a>
-        </div>
-      </section>
-
-      <section class="row grid">
-        <span class="k mono">Hobbies</span>
+        <span class="k mono" data-scr>Hobbies</span>
         <div>
           <div class="hob">
+            <div><p class="soft">I build small apps on the side, just for fun.</p><a class="cta" href="#projects" data-view="projects">See side projects →</a></div>
             <div><p class="soft">I take photos, paint and travel.</p><a class="cta" href="#photography" data-view="photography">See my photos →</a></div>
             <div><p class="soft">I'm learning to make music.</p><a class="cta" href="https://on.soundcloud.com/b1PsfPEt3GS3CRB1ic" target="_blank" rel="noopener">Check my progress ↗</a></div>
           </div>
@@ -247,7 +261,7 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       </section>
 
       <section class="row grid" id="travel">
-        <span class="k mono">Travel</span>
+        <span class="k mono" data-scr>Travel</span>
         <div>
           <p class="soft">Places I've been so far: <span id="count"></span> countries.</p>
           <div id="map" class="map" role="img" aria-label="World map with visited countries highlighted"></div>
@@ -256,10 +270,9 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       </section>
 
       <section class="row grid" id="contact-row">
-        <span class="k mono">Contact</span>
+        <span class="k mono" data-scr>Contact</span>
         <div>
-          <p class="soft">Tell me what you want to build.</p>
-          <a class="cta" href="#contact" data-view="contact">Send me a message →</a>
+          <a class="cta" href="#contact" data-view="contact">Contact me →</a>
           <div class="links mono"><a href="https://github.com/yborodav" target="_blank" rel="noopener">GitHub ↗</a><a href="https://ca.linkedin.com/in/yuliia-borodavka" target="_blank" rel="noopener">LinkedIn ↗</a><a href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
         </div>
       </section>
@@ -269,11 +282,11 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <!-- PROJECTS -->
   <main id="view-projects" class="view" hidden style="flex-direction:column;gap:32px">
     <div class="ph-head">
-      <h2>Personal projects</h2>
+      <h2>Side projects</h2>
       <a class="mono" href="#home" data-view="home">← Back</a>
     </div>
     <div class="e2e">
-      <p class="soft">I build each of these end to end, on my own:</p>
+      <p class="soft">Things I build on the side, just for fun. I do each one end to end, on my own:</p>
       <ul class="roles-list">
         <li>Product and design</li><li>Logo and branding</li><li>Frontend</li><li>Backend and APIs</li><li>Cloud infrastructure</li>
       </ul>
@@ -313,11 +326,11 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     </div>
     <p class="soft" style="max-width:46ch">What I'm reading and watching right now.</p>
     <section class="lately">
-      <span class="k mono">Reading</span>
+      <span class="k mono" data-scr>Reading</span>
       <ul class="reads"><li><a href="https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research" target="_blank" rel="noopener"><b>Anthropic's lattice cryptography research</b><span>WIRED</span><i>↗</i></a></li><li><a href="https://openai.com/safety-alignment/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/" target="_blank" rel="noopener"><b>Self-generated prompt injections in compaction summaries</b><span>OpenAI · Safety &amp; Alignment</span><i>↗</i></a></li><li><a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis" target="_blank" rel="noopener"><b>Alpöge's proof of the Riemann hypothesis</b><span>Wikipedia</span><i>↗</i></a></li></ul>
     </section>
     <section class="lately">
-      <span class="k mono">Watching</span>
+      <span class="k mono" data-scr>Watching</span>
       <ul class="reads"><li><a href="https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in" target="_blank" rel="noopener"><b>How Anthropic builds software in 2026 with Katelyn Lesse</b><span>The Pragmatic Engineer podcast · Gergely Orosz</span><i>↗</i></a></li></ul>
     </section>
   </main>
@@ -328,7 +341,6 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <h2>Contact</h2>
       <a class="mono" href="#home" data-view="home">← Back</a>
     </div>
-    <p class="soft" style="max-width:46ch">Tell me what you want to build. I'll reply within a day or two.</p>
     <form id="cform" class="cform" novalidate>
       <div class="f2">
         <label for="cf-name">Name<input id="cf-name" name="name" type="text" autocomplete="name" required></label>
@@ -368,6 +380,54 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.20/topojson.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js"></script>
+
+<style>
+/* Signal look: black and charcoal, one acid-yellow accent, blueprint grid, crosshairs, condensed display type, tracked micro labels */
+html,body{background-color:var(--bg)}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:120px 120px;background-attachment:fixed}
+.bgdots{display:none}
+.xh{position:fixed;inset:0;pointer-events:none;z-index:0}
+.xh b{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);background:linear-gradient(var(--acc),var(--acc)) center/1px 100% no-repeat,linear-gradient(var(--acc),var(--acc)) center/100% 1px no-repeat;opacity:.85}
+.side{position:fixed;z-index:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;color:var(--mute);pointer-events:none;white-space:nowrap}
+.side-l{left:max(22px,env(safe-area-inset-left,0px));top:50%;transform:translate(-50%,-50%) rotate(-90deg) translateY(10px);transform-origin:center}
+.side-r{right:max(30px,env(safe-area-inset-right,0px));bottom:max(36px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:8px;writing-mode:vertical-rl}
+.bars{width:18px;height:110px;background:repeating-linear-gradient(0deg,var(--fg) 0 1px,transparent 1px 3px,var(--fg) 3px 5px,transparent 5px 6px,var(--fg) 6px 7px,transparent 7px 10px);opacity:.7}
+@media (max-width:980px){.side{display:none}}
+.hud i{border-color:var(--acc)!important}
+.intro h1{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;color:var(--acc);font-size:clamp(72px,17vw,230px);line-height:.88}
+.intro > div{grid-column:1 / -1}
+.intro > div > p:not(.mono){max-width:34em}
+.intro .fp{white-space:nowrap;overflow-x:auto}
+.ph-head h2{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;color:var(--fg)}
+.k.mono{letter-spacing:.42em;font-size:11px;color:var(--fg)}
+.k.mono::before{content:"+ ";color:var(--acc)}
+nav ul a[aria-current="page"]{color:var(--acc)!important;border-color:var(--acc)!important}
+nav .me{letter-spacing:.3em;text-transform:uppercase;font-family:var(--mono);font-size:13px}
+.band{background:transparent!important;border-color:var(--line)!important;position:relative}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--mute) 0 1px,transparent 1px 12px);opacity:.6}
+.band::before{top:0}.band::after{bottom:0}
+.band-in{color:var(--fg)!important;letter-spacing:.3em!important}
+.pframe{border-color:var(--fg)!important;border-width:1px!important}
+.pframe::after{border-color:color-mix(in srgb,var(--fg) 30%,transparent)!important}
+.pphoto img{filter:grayscale(1) contrast(1.12) brightness(.95)}
+.portrait::before{display:none}
+.peace{border-color:var(--acc)!important;background:var(--bg)!important}
+.cta,.links a:hover,.reads i{color:var(--acc)!important}
+.cta{border-color:color-mix(in srgb,var(--acc) 40%,transparent)!important}
+.fp b,.geo::before{color:var(--acc)}
+.row{border-color:var(--line)!important}
+.skills dt{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.tag.live,#cf-send,.btn{background:var(--acc)!important;color:#0e0e0e!important;border-color:var(--acc)!important}
+.jrow img{filter:contrast(1.04)}
+.schema{grid-column:8 / 13;margin:0;position:relative;z-index:1}
+.schema-svg{display:block;width:100%;max-width:440px;height:auto;margin-inline:auto}
+@media (max-width:760px){.schema{grid-column:1 / -1}.schema-svg{max-width:340px}}
+.bits{margin:0;font-family:var(--mono);font-size:9px;line-height:9px;letter-spacing:0;color:var(--line);user-select:none;overflow:hidden;white-space:pre}
+.bits .b0{color:#3a3a3a}
+.bits .b1{color:var(--acc);font-weight:500}
+.map .jvm-tooltip{position:absolute;pointer-events:none;z-index:3}
+.xh{display:none}
+</style>
 <script>
 // Edit this list: ISO country code -> name
 const VISITED={UKR:"Ukraine",USA:"United States",CAN:"Canada",GBR:"UK",IRL:"Ireland",FRA:"France",ESP:"Spain",PRT:"Portugal",ITA:"Italy",DEU:"Germany",NLD:"Netherlands",BEL:"Belgium",AUT:"Austria",CZE:"Czechia",POL:"Poland",HUN:"Hungary",HRV:"Croatia",GRC:"Greece",NOR:"Norway",FRO:"Faroe Islands",BGR:"Bulgaria",TUR:"Turkey",GEO:"Georgia",SVK:"Slovakia",MEX:"Mexico",BHS:"Bahamas",PRI:"Puerto Rico",MYS:"Malaysia",ARE:"UAE",MDV:"Maldives",EGY:"Egypt",TZA:"Tanzania"};
@@ -378,54 +438,120 @@ function drawMap(){
   if(travelMap||!window.Datamap)return;
   const el=document.getElementById('map');
   if(!el.offsetWidth)return;
-  const css=getComputedStyle(document.documentElement);
-  const data={};Object.keys(VISITED).forEach(k=>data[k]={fillKey:'been'});
+  // Draw the world once off-screen, paint each country into a canvas in its own colour, then sample it as a grid of 0s and 1s
+  const RW=1000,RH=620,host=document.createElement('div');
+  host.style.cssText='position:absolute;left:-99999px;top:0;width:'+RW+'px;height:'+RH+'px';
+  document.body.appendChild(host);
+  const ids=[''],names=[''];
+  const cv=document.createElement('canvas');cv.width=RW;cv.height=RH;
+  const g=cv.getContext('2d',{willReadFrequently:true});
   try{
-    travelMap=new Datamap({element:el,scope:'world',responsive:true,projection:'mercator',
-      height:el.offsetWidth*0.62,width:el.offsetWidth,
-      fills:{defaultFill:css.getPropertyValue('--land').trim(),been:css.getPropertyValue('--been').trim()},
-      data:data,
-      geographyConfig:{borderColor:css.getPropertyValue('--bg').trim(),borderWidth:.6,highlightOnHover:false,
-        popupTemplate:(g)=>'<div class="jvm-tooltip active">'+g.properties.name+'</div>'}
+    new Datamap({element:host,scope:'world',projection:'mercator',width:RW,height:RH,geographyConfig:{popupOnHover:false,highlightOnHover:false}});
+    host.querySelectorAll('path.datamaps-subunit').forEach(p=>{
+      const d=p.__data__||{};const n=ids.length;ids.push(d.id||'');names.push((d.properties&&d.properties.name)||'');
+      g.fillStyle='rgb('+(n&255)+','+(n>>8)+',7)';g.fill(new Path2D(p.getAttribute('d')));
     });
-    window.addEventListener('resize',()=>travelMap&&travelMap.resize());
-  }catch(e){el.hidden=true}
+  }catch(e){host.remove();el.hidden=true;return}
+  host.remove();
+  const px=g.getImageData(0,0,RW,RH).data;
+  const idAt=(x,y)=>{const i=(Math.min(RH-1,y|0)*RW+Math.min(RW-1,x|0))*4;return px[i+2]===7&&px[i+3]>200?px[i]+(px[i+1]<<8):0};
+  const pre=document.createElement('pre');pre.className='bits';el.appendChild(pre);
+  const tip=document.createElement('div');tip.className='jvm-tooltip active';tip.hidden=true;el.appendChild(tip);
+  let cols=0,rows=0,grid=[];
+  function render(){
+    const fs=parseFloat(getComputedStyle(pre).fontSize),lh=parseFloat(getComputedStyle(pre).lineHeight);
+    const m=document.createElement('canvas').getContext('2d');m.font=fs+'px '+getComputedStyle(pre).fontFamily;
+    const cw=m.measureText('0').width;
+    cols=Math.floor(el.clientWidth/cw);rows=Math.round(el.clientWidth*.62/lh);
+    let html='',cur=null,run='';grid=[];
+    const flush=()=>{if(run)html+=cur?'<span class="'+cur+'">'+run+'</span>':run;run=''};
+    for(let r=0;r<rows;r++){const line=[];
+      for(let c=0;c<cols;c++){
+        const id=idAt((c+.5)/cols*RW,(r+.5)/rows*RH);line.push(id);
+        const been=id&&VISITED[ids[id]],k=id?(been?'b1':'b0'):null,ch=id?(been?'1':'0'):' ';
+        if(k!==cur){flush();cur=k}run+=ch;
+      }
+      flush();cur=null;html+='\n';grid.push(line);
+    }
+    pre.innerHTML=html;
+  }
+  render();
+  let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(render,150)});
+  pre.addEventListener('pointermove',e=>{
+    const b=pre.getBoundingClientRect(),c=Math.floor((e.clientX-b.left)/b.width*cols),r=Math.floor((e.clientY-b.top)/b.height*rows);
+    const id=grid[r]&&grid[r][c];
+    if(!id){tip.hidden=true;return}
+    tip.textContent=names[id];tip.hidden=false;tip.style.left=(e.clientX-el.getBoundingClientRect().left+12)+'px';tip.style.top=(e.clientY-el.getBoundingClientRect().top+12)+'px';
+  });
+  pre.addEventListener('pointerleave',()=>{tip.hidden=true});
+  travelMap=true;
 }
-// Background: a slow phyllotaxis spiral of dots that leans away from the pointer
+// Background: a slowly turning point lattice; near the pointer the points light up and join into the grid
 (function(){
   const c=document.getElementById('bgdots');if(!c)return;
   const ctx=c.getContext('2d');
-  const hex=(getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#e2c47e').replace('#','');
-  const rgb=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)).join(',');
+  const css=getComputedStyle(document.documentElement);
+  const toRgb=h=>{h=h.trim().replace('#','');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)).join(',')};
+  const gold=toRgb(css.getPropertyValue('--acc')||'#e2c47e'),mint=toRgb(css.getPropertyValue('--cipher')||'#7fd6b0');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GA=Math.PI*(3-Math.sqrt(5)),C=17,REACH=170;
-  let W=0,H=0,N=0,rot=0,mx=-9999,my=-9999,ex=-9999,ey=-9999;
+  const S=46,B1=[S,0],B2=[S*.38,S*.92],REACH=140;
+  let W=0,H=0,M=0,rot=.2,mx=-9999,my=-9999,ex=-9999,ey=-9999;
   function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-    const R=Math.hypot(W,H)/2+30;N=Math.ceil((R/C)**2);if(reduce)draw()}
+    M=Math.ceil(Math.hypot(W,H)/2/(S*.8))+2;if(reduce)draw()}
+  function pt(i,j,cs,sn,cx,cy){const x=i*B1[0]+j*B2[0],y=i*B1[1]+j*B2[1];return [cx+x*cs-y*sn,cy+x*sn+y*cs]}
   function draw(){
     ctx.clearRect(0,0,W,H);
-    const cx=W/2,cy=H/2;
-    ctx.fillStyle=`rgba(${rgb},.2)`;ctx.beginPath();const RM=Math.hypot(W,H)/2;
+    const cx=W/2,cy=H/2,cs=Math.cos(rot),sn=Math.sin(rot);
+    ctx.fillStyle=`rgba(${gold},.09)`;ctx.beginPath();
     const hot=[];
-    for(let i=1;i<N;i++){
-      const r=C*Math.sqrt(i),t=i*GA+rot;let x=cx+r*Math.cos(t),y=cy+r*Math.sin(t);
-      const dx=x-ex,dy=y-ey,d=Math.hypot(dx,dy);
-      if(d<REACH){const k=(1-d/REACH)**2;x+=dx/(d||1)*k*14;y+=dy/(d||1)*k*14;hot.push([x,y,k,.5+1.5*Math.min(r/RM,1)]);continue}
-      const s=.5+1.5*Math.min(r/RM,1);ctx.moveTo(x+s,y);ctx.arc(x,y,s,0,6.2832);
+    for(let j=-M;j<=M;j++)for(let i=-M;i<=M;i++){
+      const [x,y]=pt(i,j,cs,sn,cx,cy);
+      if(x<-10||y<-10||x>W+10||y>H+10)continue;
+      const d=Math.hypot(x-ex,y-ey);
+      if(d<REACH){hot.push([i,j,x,y,1-d/REACH]);continue}
+      ctx.moveTo(x+1,y);ctx.arc(x,y,1,0,6.2832);
     }
     ctx.fill();
-    for(const [x,y,k,s] of hot){ctx.fillStyle=`rgba(${rgb},${.2+.5*k})`;ctx.beginPath();ctx.arc(x,y,s+1.6*k,0,6.2832);ctx.fill()}
+    ctx.lineWidth=1;
+    for(const [i,j,x,y,k] of hot){
+      for(const [di,dj] of [[1,0],[0,1],[1,-1]]){
+        const [x2,y2]=pt(i+di,j+dj,cs,sn,cx,cy);const k2=Math.max(0,1-Math.hypot(x2-ex,y2-ey)/REACH);const kk=Math.min(k,k2);
+        if(kk<=0)continue;ctx.strokeStyle=`rgba(${mint},${.22*kk*kk})`;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();
+      }
+      ctx.fillStyle=`rgba(${gold},${.09+.35*k*k})`;ctx.beginPath();ctx.arc(x,y,1+.6*k,0,6.2832);ctx.fill();
+    }
   }
   size();addEventListener('resize',size);
   if(reduce){draw();return}
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX;my=e.clientY}},{passive:true});
   document.addEventListener('pointerleave',()=>{mx=-9999;my=-9999});
-  (function loop(){
-    rot+=.00035;
-    if(mx<-9000){ex=-9999;ey=-9999}else if(ex<-9000){ex=mx;ey=my}else{ex+=(mx-ex)*.15;ey+=(my-ey)*.15}
-    draw();requestAnimationFrame(loop);
-  })();
+  let run=false;
+  function loop(){
+    if(mx<-9000){ex=-9999;ey=-9999}else if(ex<-9000){ex=mx;ey=my}else{ex+=(mx-ex)*.18;ey+=(my-ey)*.18}
+    draw();if(Math.abs(mx-ex)+Math.abs(my-ey)>.5)requestAnimationFrame(loop);else run=false;
+  }
+  const kick=()=>{if(!run){run=true;requestAnimationFrame(loop)}};
+  addEventListener('pointermove',kick,{passive:true});document.addEventListener('pointerleave',()=>{setTimeout(kick,0)});
+  draw();
 })();
+
+// Headings decode from scrambled hex, on load and on hover
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const G='0123456789abcdef#%&*+/<>=';
+  function run(el){
+    const t=el.dataset.t||(el.dataset.t=el.textContent);if(el._r)return;el._r=1;let f=0;const N=16;
+    (function step(){f++;el.textContent=[...t].map((ch,i)=>ch===' '||i<t.length*f/N?ch:G[Math.random()*G.length|0]).join('');
+      if(f<N)setTimeout(step,32);else{el.textContent=t;el._r=0}})();
+  }
+  document.querySelectorAll('[data-scr]').forEach((el,n)=>{
+    const host=el.closest('.row')||el;host.addEventListener('mouseenter',()=>run(el))});
+})();
+
+// Real SHA-256 fingerprint of the contact address
+(async function(){const o=document.getElementById('fp');if(!o||!crypto.subtle)return;
+  const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hi@yuliia.dev'));
+  const x=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');o.textContent=x.slice(0,16).match(/.{4}/g).join(' ')+' … '+x.slice(-8)})();
 
 // Portrait drifts toward the pointer; the photo inside shifts the other way (stays round)
 (function(){
