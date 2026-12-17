@@ -212,6 +212,7 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <li><a href="#home" data-view="home">Home</a></li>
       <li><a href="#lately" data-view="lately">Lately</a></li>
       <li><a href="#projects" data-view="projects">Side projects</a></li>
+      <li><a href="#quantum" data-view="quantum">Quantum</a></li>
       <li><a href="#photography" data-view="photography">Photos</a></li>
       <li><a href="#contact" data-view="contact">Contact</a></li>
     </ul>
@@ -297,6 +298,11 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <div><b>yuliia.dev</b><span>This website :) Custom domain and email, contact form, travel map, auto-deploys from GitHub. <a href="https://github.com/yborodav/yuliia.dev" target="_blank" rel="noopener">GitHub ↗</a></span></div>
       </div>
       <div class="soon-row">
+        <img src="img/pqid.svg" alt="" width="40" height="40">
+        <div><b>pqid</b><span>Open-source scanner that checks OAuth and OpenID Connect sign-in providers for post-quantum readiness, with a weekly scan of public providers. <a href="https://github.com/yborodav/pqid" target="_blank" rel="noopener">GitHub ↗</a></span></div>
+        <a class="tag live" href="#quantum" data-view="quantum">See results</a>
+      </div>
+      <div class="soon-row">
         <img src="img/retreatdesk.svg" alt="" width="40" height="40">
         <div><b>RetreatDesk</b><span>Direct booking for boutique retreat venues, with no commission.</span></div>
         <a class="tag live" href="https://retreatdesk.app" target="_blank" rel="noopener">Visit ↗</a>
@@ -315,6 +321,43 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <div><b>DiveLog</b><span>Logbook for scuba divers: licenses, dive sites and creatures seen.</span></div>
         <a class="tag live" href="#contact" data-view="contact" data-beta="DiveLog">Request beta access</a>
       </div>
+    </section>
+  </main>
+
+  <!-- QUANTUM -->
+  <main id="view-quantum" class="view" hidden style="flex-direction:column;gap:40px">
+    <div class="ph-head">
+      <h2>Quantum readiness</h2>
+      <a class="mono" href="#home" data-view="home">← Back</a>
+    </div>
+    <div class="e2e">
+      <p class="soft">Every week <a href="https://github.com/yborodav/pqid" target="_blank" rel="noopener">pqid</a>, my open-source scanner, reads the public sign-in metadata of well-known identity providers and checks how ready they are for quantum computers: do they publish post-quantum (ML-DSA) signing keys, do their servers offer hybrid ML-KEM key exchange, and would bigger post-quantum tokens still fit in a browser cookie.</p>
+      <p class="mono" id="q-date">Loading the latest scan…</p>
+    </div>
+    <section class="q-stats" id="q-stats" aria-label="Headline numbers"></section>
+    <section class="q-block">
+      <p class="k mono">Over time</p>
+      <div id="q-trend" class="q-trend"></div>
+    </section>
+    <section class="q-block">
+      <p class="k mono">Token size after the switch</p>
+      <p class="soft">A typical ID token, re-signed with each algorithm. Many apps keep it in one browser cookie, which tops out at 4 KB.</p>
+      <div id="q-sizes" class="q-sizes"></div>
+    </section>
+    <section class="q-block">
+      <p class="k mono">Providers</p>
+      <div class="q-tools"><input id="q-filter" type="search" placeholder="Filter providers" aria-label="Filter providers"><span class="mono" id="q-count"></span></div>
+      <div class="q-table-wrap"><table class="q-table" id="q-table">
+        <thead><tr><th scope="col" data-sort="name">Provider</th><th scope="col" data-sort="score">Score</th><th scope="col">Signing keys</th><th scope="col" data-sort="pq_keys">PQ key</th><th scope="col" data-sort="pq_advertised">Offers ML-DSA</th><th scope="col" data-sort="tls">Hybrid TLS</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="mono q-note" id="q-note"></p>
+    </section>
+    <section class="q-block">
+      <p class="k mono">Will apps cope with a PQ key?</p>
+      <p class="soft">If a provider adds one ML-DSA key next to its RSA keys, do common JWT libraries still accept ordinary RS256 logins? Results from the pqid compatibility lab.</p>
+      <div id="q-lab" class="q-lab"></div>
+      <p class="q-cap">Four squares per library: RSA keys only · PQ key added after RSA · PQ key first · PQ key first without "alg". Filled = still works, striped = rejects the whole key set.</p>
     </section>
   </main>
 
@@ -428,6 +471,59 @@ nav .me{letter-spacing:.3em;text-transform:uppercase;font-family:var(--mono);fon
 .bits .b1{color:var(--acc);font-weight:500}
 .map .jvm-tooltip{position:absolute;pointer-events:none;z-index:3}
 .xh{display:none}
+/* Quantum readiness view */
+.q-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.q-stat{padding:18px 18px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
+.q-stat b{font-family:var(--cond);font-weight:800;font-size:clamp(36px,5vw,52px);line-height:1;letter-spacing:-.02em;color:var(--fg)}
+.q-stat b.hit{color:var(--acc)}
+.q-stat b small{font-size:.45em;font-weight:400;color:var(--mute);letter-spacing:0}
+.q-stat span{font-size:14px;color:var(--soft);line-height:1.35}
+.q-block{display:flex;flex-direction:column;gap:14px}
+.q-block .k{color:var(--fg)}
+.q-block .soft{color:var(--soft);max-width:62ch}
+.q-trend svg{display:block;width:100%;height:auto;max-height:220px}
+.q-trend .empty{color:var(--soft);font-size:15px;border:1px dashed var(--line);padding:18px;max-width:62ch}
+.q-legend{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:8px}
+.q-legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
+.q-sizes{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.q-bar{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:14px;align-items:center;font-size:14px}
+.q-bar .n{font-family:var(--mono);font-size:12.5px;color:var(--soft)}
+.q-bar .t{position:relative;height:14px;background:var(--bg2)}
+.q-bar .t i{position:absolute;inset:0 auto 0 0;background:var(--fg)}
+.q-bar.over .t i{background:repeating-linear-gradient(135deg,var(--acc) 0 4px,transparent 4px 8px);border:1px solid var(--acc)}
+.q-bar .t u{position:absolute;top:-6px;bottom:-6px;width:1px;background:var(--acc)}
+.q-bar .v{font-family:var(--mono);font-size:12.5px;text-align:right;color:var(--soft)}
+.q-bar.over .v{color:var(--acc)}
+.q-cap{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.q-tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.q-tools input{font:inherit;font-size:15px;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-width:0;width:260px}
+.q-tools input:focus{outline:1.5px solid var(--acc);outline-offset:2px}
+.q-table-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+.q-table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.q-table th{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.q-table th[data-sort]{cursor:pointer}
+.q-table th[data-sort]:hover,.q-table th[aria-sort]{color:var(--acc)}
+.q-table td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.q-table td:first-child{min-width:190px}.q-table td:nth-child(2){white-space:nowrap}
+.q-table td:first-child b{font-weight:500;display:block}
+.q-table td:first-child span{font-family:var(--mono);font-size:11.5px;color:var(--mute);word-break:break-all}
+.q-grade{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);font-family:var(--mono);font-size:13px;margin-right:8px}
+.q-grade.g-A,.q-grade.g-B{background:var(--acc);color:#0e0e0e;border-color:var(--acc)}
+.q-yes{color:var(--acc);font-family:var(--mono);font-size:13px}
+.q-no{color:var(--mute);font-family:var(--mono);font-size:13px}
+.q-keys{font-family:var(--mono);font-size:12.5px;color:var(--soft)}
+.q-note{max-width:70ch;line-height:1.6}
+.q-lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.q-lib{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.q-lib b{font-weight:500;font-size:15px}
+.q-lib span{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.q-dots{display:flex;gap:6px;align-items:center}
+.q-dots i{width:12px;height:12px;border:1px solid var(--soft)}
+.q-dots i.ok{background:var(--soft)}
+.q-dots i.br{border-color:var(--acc);background:repeating-linear-gradient(135deg,var(--acc) 0 2px,transparent 2px 4px)}
+.q-dots em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--acc);margin-left:6px}
+@media (max-width:640px){nav ul{flex-wrap:wrap;gap:8px 18px;width:100%}nav ul a{white-space:nowrap}}
+@media (max-width:600px){.q-bar{grid-template-columns:110px minmax(0,1fr) 70px;gap:10px}.q-tools input{width:100%}}
 </style>
 <script>
 // Edit this list: ISO country code -> name
@@ -572,14 +668,76 @@ tickTime();setInterval(tickTime,20000);
 
 
 
-const views={home:document.getElementById('view-home'),photography:document.getElementById('view-photography'),contact:document.getElementById('view-contact'),projects:document.getElementById('view-projects'),lately:document.getElementById('view-lately')};
+const views={home:document.getElementById('view-home'),photography:document.getElementById('view-photography'),contact:document.getElementById('view-contact'),projects:document.getElementById('view-projects'),lately:document.getElementById('view-lately'),quantum:document.getElementById('view-quantum')};
 const navLinks=document.querySelectorAll('nav ul a[data-view]');
 function show(){
-  const v={'#photography':'photography','#contact':'contact','#projects':'projects','#lately':'lately'}[location.hash]||'home';
+  const v={'#photography':'photography','#contact':'contact','#projects':'projects','#lately':'lately','#quantum':'quantum'}[location.hash]||'home';
+  if(v==='quantum')loadQuantum();
   for(const k in views){views[k].hidden=k!==v;views[k].style.display=k===v?'flex':'none';}
   navLinks.forEach(a=>{if(a.dataset.view===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
-window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0);if(!['#photography','#contact','#projects','#lately'].includes(location.hash))drawMap()});
+window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0);if(!['#photography','#contact','#projects','#lately','#quantum'].includes(location.hash))drawMap()});
+// Quantum readiness view: renders data/pqid/summary.json, which a weekly pqid scan updates
+let qLoaded=false;
+function el(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){if(k==='class')e.className=attrs[k];else if(k==='text')e.textContent=attrs[k];else e.setAttribute(k,attrs[k])}for(const c of kids)if(c!=null)e.append(c);return e}
+function loadQuantum(){
+  if(qLoaded)return;qLoaded=true;
+  fetch('data/pqid/summary.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(renderQuantum)
+    .catch(()=>{qLoaded=false;document.getElementById('q-date').textContent='Couldn\'t load the scan results. Try again later.'});
+}
+function renderQuantum(d){
+  const t=d.totals,n=t.published,fmt=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+  document.getElementById('q-date').textContent=`Latest scan: ${fmt(d.scan_date)} · ${n} providers`;
+  const stat=(v,of,label,hit)=>el('div',{class:'q-stat'},el('b',{class:hit?'hit':''},String(v),of!=null?el('small',{text:` / ${of}`}):null),el('span',{text:label}));
+  const S=document.getElementById('q-stats');S.replaceChildren(
+    stat(t.pq_keys,n,'publish a post-quantum signing key',t.pq_keys>0),
+    stat(t.pq_advertised,n,'offer ML-DSA signed tokens',t.pq_advertised>0),
+    t.tls_probed?stat(t.hybrid_tls,t.tls_probed,'servers offer hybrid ML-KEM TLS',t.hybrid_tls>0):stat('—',null,'hybrid TLS: probed from the next scheduled run'),
+    stat(t.median_score??'—',100,'median readiness score'));
+  // trend
+  const T=document.getElementById('q-trend'),h=d.history||[];
+  if(h.length<2){T.replaceChildren(el('p',{class:'empty',text:`First data point: ${fmt(h[0]?.date||d.scan_date)}. The trend fills in as the weekly scans run.`}))}
+  else{
+    const W=760,H=200,P=28,ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');
+    svg.setAttribute('aria-label','Share of providers with post-quantum keys, ML-DSA and hybrid TLS over time');
+    const x=i=>P+i*(W-2*P)/(h.length-1),y=v=>H-P-v*(H-2*P);
+    const line=(a,b,c,s)=>{const l=document.createElementNS(ns,'line');Object.entries({x1:a,y1:b,x2:c,y2:s,stroke:'#2a2a2a'}).forEach(([k,v])=>l.setAttribute(k,v));svg.append(l)};
+    [0,.5,1].forEach(v=>{line(P,y(v),W-P,y(v));const tx=document.createElementNS(ns,'text');tx.setAttribute('x',0);tx.setAttribute('y',y(v)+4);tx.setAttribute('fill','#767676');tx.setAttribute('font-size','11');tx.setAttribute('font-family','Space Mono, monospace');tx.textContent=Math.round(v*100)+'%';svg.append(tx)});
+    const series=[['pq_keys','published','#e4ec3f','PQ signing key'],['pq_advertised','published','#ececec','Offers ML-DSA'],['hybrid_tls','tls_probed','#767676','Hybrid TLS']];
+    for(const [k,of,col] of series){const pts=h.map((p,i)=>p[of]?`${x(i)},${y(p[k]/p[of])}`:null).filter(Boolean);if(pts.length<2)continue;
+      const pl=document.createElementNS(ns,'polyline');pl.setAttribute('points',pts.join(' '));pl.setAttribute('fill','none');pl.setAttribute('stroke',col);pl.setAttribute('stroke-width','2');svg.append(pl)}
+    T.replaceChildren(svg,el('div',{class:'q-legend'},...series.map(([, ,c,l])=>{const i=el('i');i.style.background=c;return el('span',{},i,l)}),el('span',{text:`${fmt(h[0].date)} → ${fmt(h[h.length-1].date)}`})));
+  }
+  // token sizes
+  const Z=document.getElementById('q-sizes'),cap=4096,max=Math.max(cap,...d.token_sizes.map(r=>r.total));
+  Z.replaceChildren(...d.token_sizes.map(r=>{const over=!r.fits_cookie_4k,t=el('div',{class:'t'},el('i'),el('u'));t.firstChild.style.width=(r.total/max*100)+'%';t.lastChild.style.left=(cap/max*100)+'%';
+    return el('div',{class:'q-bar'+(over?' over':'')},el('span',{class:'n',text:r.alg}),t,el('span',{class:'v',text:r.total.toLocaleString('en')+(over?' ✕':'')}))}),
+    el('p',{class:'q-cap',text:'Characters. The yellow line is the 4 KB cookie limit; striped bars no longer fit.'}));
+  // table
+  const tb=document.querySelector('#q-table tbody'),yn=(v,yes='yes',no='no')=>el('span',{class:v?'q-yes':'q-no',text:v?yes:no});
+  let rows=d.issuers.slice(),key='score',dir=-1;
+  const tlsTxt={hybrid:['yes',true],partial:['some hosts',true],classical:['no',false],tls12:['TLS 1.2 only',false]};
+  function draw(){
+    const q=document.getElementById('q-filter').value.trim().toLowerCase();
+    const list=rows.filter(r=>!q||r.name.includes(q)||(r.issuer||'').toLowerCase().includes(q)).sort((a,b)=>{const va=a[key]??'',vb=b[key]??'';return(va>vb?1:va<vb?-1:0)*dir||a.name.localeCompare(b.name)});
+    tb.replaceChildren(...list.map(r=>{const tl=tlsTxt[r.tls];return el('tr',{},
+      el('td',{},el('b',{text:r.name}),el('span',{text:r.issuer||''})),
+      el('td',{},el('span',{class:'q-grade g-'+r.grade,text:r.grade||'–'}),String(r.score??'–')),
+      el('td',{},el('span',{class:'q-keys',text:r.key_types.join(' · ')||'–'})),
+      el('td',{},yn(r.pq_keys>0)),el('td',{},yn(r.pq_advertised)),
+      el('td',{},tl?yn(tl[1],tl[0],tl[0]):el('span',{class:'q-no',text:'not probed'})))}));
+    document.getElementById('q-count').textContent=`${list.length} of ${rows.length}`;
+  }
+  document.querySelectorAll('#q-table th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.sort;dir=k===key?-dir:(k==='name'?1:-1);key=k;
+    document.querySelectorAll('#q-table th').forEach(x=>x.removeAttribute('aria-sort'));th.setAttribute('aria-sort',dir>0?'ascending':'descending');draw()}));
+  document.getElementById('q-filter').addEventListener('input',draw);draw();
+  document.getElementById('q-note').textContent=`Score is out of 100: half-credit for publishing a PQ key or offering ML-DSA, plus TLS and key hygiene. ${d.note}`;
+  // lab
+  const scen=['RSA only','+ PQ key after RSA','+ PQ key first','+ PQ key first, no alg'];
+  document.getElementById('q-lab').replaceChildren(...d.lab.map(l=>el('div',{class:'q-lib'},el('b',{text:l.lib}),el('span',{text:`${l.runtime} · ${l.version}`}),
+    el('div',{class:'q-dots','aria-label':l.breaks.map((b,i)=>`${scen[i]}: ${b?'breaks':'ok'}`).join(', ')},...l.breaks.map((b,i)=>el('i',{class:b?'br':'ok',title:`${scen[i]}: ${b?'breaks':'ok'}`})),
+      l.breaks.some(Boolean)?el('em',{text:'breaks'}):null,l.verifies_pq?el('em',{text:'verifies ML-DSA'}):null))));
+}
 show();drawMap();
 // Contact form: sends through Web3Forms to the email tied to this key
 const W3F_KEY='13aeec21-9b7e-4d65-a796-48d6f2b5e2a4';
