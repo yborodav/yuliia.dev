@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-17T05:26:55+00:00",
- "scan_date": "2026-12-17",
+ "generated_at": "2026-12-19T00:25:27+00:00",
+ "scan_date": "2026-12-19",
  "note": "Public metadata only. Issuers with findings that need private disclosure are left out until fixed.",
  "totals": {
-  "published": 28,
+  "published": 34,
   "pq_keys": 0,
-  "pq_advertised": 0,
-  "tls_probed": 0,
-  "hybrid_tls": 0,
-  "median_score": 46.0
+  "pq_advertised": 1,
+  "tls_probed": 34,
+  "hybrid_tls": 24,
+  "median_score": 60.0
  },
  "history": [
   {
@@ -19,14 +19,38 @@
    "tls_probed": 0,
    "hybrid_tls": 0,
    "median_score": 46.0
+  },
+  {
+   "date": "2026-12-19",
+   "published": 34,
+   "pq_keys": 0,
+   "pq_advertised": 1,
+   "tls_probed": 34,
+   "hybrid_tls": 24,
+   "median_score": 60.0
   }
  ],
  "issuers": [
   {
+   "name": "ory",
+   "issuer": "https://project.console.ory.sh",
+   "score": 82,
+   "grade": "B",
+   "key_types": [
+    "RSA-4096"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": true,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
    "name": "adobe",
    "issuer": "https://ims-na1.adobelogin.com",
-   "score": 46,
-   "grade": "D",
+   "score": 65,
+   "grade": "C",
    "key_types": [
     "RSA-2048"
    ],
@@ -35,13 +59,13 @@
    "id_token_algs": [
     "RS256"
    ],
-   "tls": null
+   "tls": "hybrid"
   },
   {
    "name": "apple",
    "issuer": "https://appleid.apple.com",
-   "score": 46,
-   "grade": "D",
+   "score": 65,
+   "grade": "C",
    "key_types": [
     "RSA-2048"
    ],
@@ -50,13 +74,13 @@
    "id_token_algs": [
     "RS256"
    ],
-   "tls": null
+   "tls": "hybrid"
   },
   {
    "name": "atlassian",
    "issuer": "https://auth.atlassian.com",
-   "score": 46,
-   "grade": "D",
+   "score": 65,
+   "grade": "C",
    "key_types": [
     "RSA-2048"
    ],
@@ -66,13 +90,13 @@
     "HS256",
     "RS256"
    ],
-   "tls": null
+   "tls": "hybrid"
   },
   {
    "name": "clerk",
    "issuer": "https://clerk.clerk.com",
-   "score": 46,
-   "grade": "D",
+   "score": 65,
+   "grade": "C",
    "key_types": [
     "RSA-2048",
     "RSA-3072"
@@ -82,13 +106,13 @@
    "id_token_algs": [
     "RS256"
    ],
-   "tls": null
+   "tls": "hybrid"
   },
   {
    "name": "dropbox",
    "issuer": "https://www.dropbox.com",
-   "score": 46,
-   "grade": "D",
+   "score": 65,
+   "grade": "C",
    "key_types": [
     "RSA-2048"
    ],
@@ -97,13 +121,13 @@
    "id_token_algs": [
     "RS256"
    ],
-   "tls": null
+   "tls": "hybrid"
   },
   {
    "name": "facebook",
    "issuer": "https://www.facebook.com",
-   "score": 46,
-   "grade": "D",
+   "score": 65,
+   "grade": "C",
    "key_types": [
     "RSA-2048"
    ],
@@ -112,12 +136,277 @@
    "id_token_algs": [
     "RS256"
    ],
-   "tls": null
+   "tls": "hybrid"
+  },
+  {
+   "name": "gitlab",
+   "issuer": "https://gitlab.com",
+   "score": 65,
+   "grade": "C",
+   "key_types": [
+    "RSA-2048",
+    "RSA-4096"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "google",
+   "issuer": "https://accounts.google.com",
+   "score": 65,
+   "grade": "C",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "google-securetoken",
+   "issuer": "https://securetoken.google.com/firebase-project",
+   "score": 65,
+   "grade": "C",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "gov-uk-one-login",
+   "issuer": "https://oidc.account.gov.uk",
+   "score": 65,
+   "grade": "C",
+   "key_types": [
+    "EC-256",
+    "RSA-4096"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "ES256",
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "id-me",
+   "issuer": "https://api.id.me/oidc",
+   "score": 65,
+   "grade": "C",
+   "key_types": [
+    "EC-256",
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256",
+    "ES256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "line",
+   "issuer": "https://access.line.me",
+   "score": 65,
+   "grade": "C",
+   "key_types": [
+    "EC-256"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "ES256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "salesforce",
+   "issuer": "https://login.salesforce.com",
+   "score": 65,
+   "grade": "C",
+   "key_types": [
+    "RSA-4096"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "sigstore",
+   "issuer": "https://oauth2.sigstore.dev/auth",
+   "score": 65,
+   "grade": "C",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "epic-games",
+   "issuer": "https://api.epicgames.dev/epic/oauth/v2",
+   "score": 60,
+   "grade": "C",
+   "key_types": [
+    "RSA-2048",
+    "RSA-4096"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "login-gov",
+   "issuer": "https://secure.login.gov",
+   "score": 60,
+   "grade": "C",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "mozilla",
+   "issuer": "https://accounts.firefox.com",
+   "score": 60,
+   "grade": "C",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "twitch",
+   "issuer": "https://id.twitch.tv/oauth2",
+   "score": 60,
+   "grade": "C",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "zoho",
+   "issuer": "https://accounts.zoho.com",
+   "score": 60,
+   "grade": "C",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256",
+    "RS384"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "nhs-login",
+   "issuer": "https://auth.login.nhs.uk",
+   "score": 55,
+   "grade": "C",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS512"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "paypal",
+   "issuer": "https://www.paypal.com",
+   "score": 55,
+   "grade": "C",
+   "key_types": [
+    "EC-256",
+    "OKP-256",
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "HS256",
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "slack",
+   "issuer": "https://slack.com",
+   "score": 55,
+   "grade": "C",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
+  },
+  {
+   "name": "linkedin",
+   "issuer": "https://www.linkedin.com/oauth",
+   "score": 50,
+   "grade": "C",
+   "key_types": [
+    "RSA-4096"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "hybrid"
   },
   {
    "name": "franceconnect",
    "issuer": "https://oidc.franceconnect.gouv.fr/api/v2",
-   "score": 46,
+   "score": 30,
    "grade": "D",
    "key_types": [
     "EC-256",
@@ -130,12 +419,12 @@
     "ES256",
     "RS256"
    ],
-   "tls": null
+   "tls": "classical"
   },
   {
    "name": "github-actions",
    "issuer": "https://token.actions.githubusercontent.com",
-   "score": 46,
+   "score": 30,
    "grade": "D",
    "key_types": [
     "RSA-2048"
@@ -145,60 +434,12 @@
    "id_token_algs": [
     "RS256"
    ],
-   "tls": null
-  },
-  {
-   "name": "gitlab",
-   "issuer": "https://gitlab.com",
-   "score": 46,
-   "grade": "D",
-   "key_types": [
-    "RSA-2048",
-    "RSA-4096"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS256"
-   ],
-   "tls": null
-  },
-  {
-   "name": "google",
-   "issuer": "https://accounts.google.com",
-   "score": 46,
-   "grade": "D",
-   "key_types": [
-    "RSA-2048"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS256"
-   ],
-   "tls": null
-  },
-  {
-   "name": "gov-uk-one-login",
-   "issuer": "https://oidc.account.gov.uk",
-   "score": 46,
-   "grade": "D",
-   "key_types": [
-    "EC-256",
-    "RSA-4096"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "ES256",
-    "RS256"
-   ],
-   "tls": null
+   "tls": "classical"
   },
   {
    "name": "huawei",
    "issuer": "https://oauth-login.cloud.huawei.com",
-   "score": 46,
+   "score": 30,
    "grade": "D",
    "key_types": [
     "RSA-2048"
@@ -209,12 +450,12 @@
     "RS256",
     "PS256"
    ],
-   "tls": null
+   "tls": "tls12"
   },
   {
    "name": "kakao",
    "issuer": "https://kauth.kakao.com",
-   "score": 46,
+   "score": 30,
    "grade": "D",
    "key_types": [
     "RSA-2048"
@@ -224,27 +465,12 @@
    "id_token_algs": [
     "RS256"
    ],
-   "tls": null
-  },
-  {
-   "name": "line",
-   "issuer": "https://access.line.me",
-   "score": 46,
-   "grade": "D",
-   "key_types": [
-    "EC-256"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "ES256"
-   ],
-   "tls": null
+   "tls": "classical"
   },
   {
    "name": "okta",
    "issuer": "https://okta.okta.com",
-   "score": 46,
+   "score": 30,
    "grade": "D",
    "key_types": [
     "RSA-2048"
@@ -254,43 +480,12 @@
    "id_token_algs": [
     "RS256"
    ],
-   "tls": null
-  },
-  {
-   "name": "salesforce",
-   "issuer": "https://login.salesforce.com",
-   "score": 46,
-   "grade": "D",
-   "key_types": [
-    "RSA-4096"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS256"
-   ],
-   "tls": null
-  },
-  {
-   "name": "tesla",
-   "issuer": "https://auth.tesla.com/oauth2/v3",
-   "score": 46,
-   "grade": "D",
-   "key_types": [
-    "RSA-2048",
-    "RSA-4096"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS256"
-   ],
-   "tls": null
+   "tls": "alert"
   },
   {
    "name": "yahoo-japan",
    "issuer": "https://auth.login.yahoo.co.jp/yconnect/v2",
-   "score": 46,
+   "score": 30,
    "grade": "D",
    "key_types": [
     "RSA-2048"
@@ -300,13 +495,13 @@
    "id_token_algs": [
     "RS256"
    ],
-   "tls": null
+   "tls": "alert"
   },
   {
    "name": "duende-demo",
    "issuer": "https://demo.duendesoftware.com",
-   "score": 38,
-   "grade": "D",
+   "score": 25,
+   "grade": "F",
    "key_types": [
     "RSA-2048"
    ],
@@ -315,133 +510,12 @@
    "id_token_algs": [
     "RS256"
    ],
-   "tls": null
+   "tls": "classical"
   },
   {
-   "name": "login-gov",
-   "issuer": "https://secure.login.gov",
-   "score": 38,
-   "grade": "D",
-   "key_types": [
-    "RSA-2048"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS256"
-   ],
-   "tls": null
-  },
-  {
-   "name": "microsoft-consumer",
-   "issuer": "https://login.live.com",
-   "score": 38,
-   "grade": "D",
-   "key_types": [
-    "RSA-2048"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS256"
-   ],
-   "tls": null
-  },
-  {
-   "name": "microsoft-entra",
-   "issuer": "https://login.microsoftonline.com/common/v2.0",
-   "score": 38,
-   "grade": "D",
-   "key_types": [
-    "RSA-2048"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS256"
-   ],
-   "tls": null
-  },
-  {
-   "name": "mozilla",
-   "issuer": "https://accounts.firefox.com",
-   "score": 38,
-   "grade": "D",
-   "key_types": [
-    "RSA-2048"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS256"
-   ],
-   "tls": null
-  },
-  {
-   "name": "twitch",
-   "issuer": "https://id.twitch.tv/oauth2",
-   "score": 38,
-   "grade": "D",
-   "key_types": [
-    "RSA-2048"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS256"
-   ],
-   "tls": null
-  },
-  {
-   "name": "zoho",
-   "issuer": "https://accounts.zoho.com",
-   "score": 38,
-   "grade": "D",
-   "key_types": [
-    "RSA-2048"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS256",
-    "RS384"
-   ],
-   "tls": null
-  },
-  {
-   "name": "nhs-login",
-   "issuer": "https://auth.login.nhs.uk",
-   "score": 31,
-   "grade": "D",
-   "key_types": [
-    "RSA-2048"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS512"
-   ],
-   "tls": null
-  },
-  {
-   "name": "slack",
-   "issuer": "https://slack.com",
-   "score": 31,
-   "grade": "D",
-   "key_types": [
-    "RSA-2048"
-   ],
-   "pq_keys": 0,
-   "pq_advertised": false,
-   "id_token_algs": [
-    "RS256"
-   ],
-   "tls": null
-  },
-  {
-   "name": "linkedin",
-   "issuer": "https://www.linkedin.com/oauth",
-   "score": 23,
+   "name": "itsme",
+   "issuer": "https://oidc.prd.itsme.services/clientsecret-oidc/csapi/v0.1",
+   "score": 25,
    "grade": "F",
    "key_types": [
     "RSA-4096"
@@ -449,9 +523,40 @@
    "pq_keys": 0,
    "pq_advertised": false,
    "id_token_algs": [
+    "HS256",
     "RS256"
    ],
-   "tls": null
+   "tls": "alert"
+  },
+  {
+   "name": "microsoft-consumer",
+   "issuer": "https://login.live.com",
+   "score": 25,
+   "grade": "F",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "classical"
+  },
+  {
+   "name": "microsoft-entra",
+   "issuer": "https://login.microsoftonline.com/common/v2.0",
+   "score": 25,
+   "grade": "F",
+   "key_types": [
+    "RSA-2048"
+   ],
+   "pq_keys": 0,
+   "pq_advertised": false,
+   "id_token_algs": [
+    "RS256"
+   ],
+   "tls": "classical"
   }
  ],
  "token_sizes": [
